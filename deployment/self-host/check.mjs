@@ -274,7 +274,7 @@ try {
       const botSession=workspace.open({threadId:id,workspacePath:path,signal:new AbortController().signal,bot});
       const botResult=await botSession.exec('id -u && printf %s "$HOME"',{onData:chunk=>botChunks.push(chunk)});
       assert.equal(botResult.exitCode,0);
-      assert.equal(Buffer.concat(botChunks).toString(),'100007\n/workspace/'+id+'/bots/'+bot.id+'/.home');
+      assert.equal(Buffer.concat(botChunks).toString(),'100007\\n/workspace/'+id+'/bots/'+bot.id+'/.home');
       await pool.query('CREATE TABLE nod_hosting_probe (value text NOT NULL)');
       await pool.query('INSERT INTO nod_hosting_probe VALUES ($1)',['synthetic-persistence']);
       await writeFile(root+'/hosting-probe','synthetic-persistence');
